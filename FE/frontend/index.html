@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" class="bg-slate-50">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RIDO — Intelligent Fleet Optimization &amp; Logistics Operations Platform</title>
+  <meta name="description" content="RIDO is an intelligent fleet optimization and logistics operations platform that helps enterprises match the right vehicle, optimize multi-stop routes, assign drivers, and monitor real-time telemetry.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="/logo.png?v=9.1">
+  <!-- Google Identity Services (GIS) Client -->
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <!-- Tailwind CSS CDN (Preserves exact original RIDO design system) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: ['class', '[data-theme="dark"]'],
+      theme: {
+        extend: {
+          screens: {
+            'xs': '420px',
+            '3xl': '1920px',
+            '4k': '2560px',
+            'ultra': '3840px',
+          },
+          colors: {
+            brand: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              500: '#3b82f6',
+              600: '#2563eb',
+              700: '#1d4ed8',
+              800: '#1e40af',
+              900: '#1e3a8a',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+  <!-- Instant Navigation Bootstub -->
+  <script>
+    window.App = window.App || {};
+    window.App.activeView = 'landing';
+    window.App.pendingNav = null;
+    window.App.pendingLoadSample = false;
+    window.App.initDone = false;
+    window.App.navigateTo = function(viewId) {
+      if (window.App.realNavigateTo && window.App.initDone) {
+        window.App.realNavigateTo(viewId);
+      } else {
+        window.App.pendingNav = viewId;
+        window.App.activeView = viewId;
+        window.dispatchEvent(new CustomEvent('rido:route_sync', { detail: { viewId: viewId } }));
+      }
+    };
+    window.App.loadSampleCorridor = function() {
+      if (window.App.realLoadSampleCorridor && window.App.initDone) {
+        window.App.realLoadSampleCorridor();
+      } else {
+        window.App.pendingLoadSample = true;
+      }
+    };
+    window.App.calculateInitialRoute = function() {
+      if (window.App.realCalculateInitialRoute && window.App.initDone) {
+        window.App.realCalculateInitialRoute();
+      }
+    };
+  </script>
+  <!-- Leaflet Interactive Maps CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+  <link rel="stylesheet" href="/style.css?v=101.0">
+
+  <!-- Role Based Access Rules & Bulletproof Modal Stacking Layer -->
+  <style>
+    /* Hide driver-only buttons when not logged in as driver */
+    body:not(.role-driver) [data-role="driver"] { display: none !important; }
+    /* Hide company-only buttons when logged in as driver */
+    body.role-driver [data-role="company"] { display: none !important; }
+
+    /* Driver Specific Optimizer UI Tweaks */
+    body.role-driver #step2-fleet-section { display: none !important; }
+    body.role-driver [onclick="App.showFleetSelectionStep()"] { display: none !important; }
+    body.role-driver #btn-optimize-and-monitor { display: none !important; }
+
+    /* Map Container Stacking Isolation */
+    .leaflet-container,
+    #interactive-fleet-map,
+    #interactive-live-tracking-map,
+    #driver-dash-map,
+    #ops-center-map,
+    .leaflet-pane {
+      isolation: isolate !important;
+      z-index: 1 !important;
+    }
+
+    /* Bulletproof Modal Stacking Over Everything */
+    .modal-overlay {
+      position: fixed !important;
+      top: 0 !important;
+      left: 0 !important;
+      width: 100vw !important;
+      height: 100vh !important;
+      background: rgba(15, 23, 42, 0.75) !important;
+      backdrop-filter: blur(8px) !important;
+      -webkit-backdrop-filter: blur(8px) !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      z-index: 999999 !important;
+    }
+    .modal-overlay.hidden {
+      display: none !important;
+    }
+    .modal-card {
+      background: #ffffff !important;
+      position: relative !important;
+      z-index: 1000000 !important;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.45) !important;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans antialiased">
+  <div id="root"></div>
+
+  <!-- Leaflet Interactive Maps JS Engine -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script type="module" src="/src/main.jsx"></script>
+</body>
+</html>
