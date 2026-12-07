@@ -1,0 +1,26 @@
+$kind: http-request
+name: Login User & Get JWT (Lecture 39)
+url: "{{baseUrl}}/api/auth/login"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "email": "admin@transindia.in",
+      "password": "Company@123"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Login OK (200)', function () {
+          pm.response.to.have.status(200);
+      });
+      var json = pm.response.json();
+      if (json.token) {
+          pm.environment.set('jwtToken', json.token);
+          pm.environment.set('authToken', json.token);
+      }
+    language: text/javascript
+order: 2000
