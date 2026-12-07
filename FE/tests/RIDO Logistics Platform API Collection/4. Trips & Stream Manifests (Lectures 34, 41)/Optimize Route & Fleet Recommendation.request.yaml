@@ -1,0 +1,22 @@
+$kind: http-request
+name: Optimize Route & Fleet Recommendation
+url: "{{baseUrl}}/api/trips/optimize"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "origin": "Ludhiana Central Cargo Hub (Industrial Area-A)",
+      "destination": "Delhi Central Hub (Okhla Industrial Phase-III)",
+      "stops": [
+        { "name": "Rajpura Focal Point Logistics Hub" }
+      ],
+      "cargoWeightKg": 100,
+      "cargoType": "FMCG",
+      "distanceKm": 337.6,
+      "osrmDurationMinutes": 315,
+      "durationProvider": "OSRM"
+    }
+order: 4000

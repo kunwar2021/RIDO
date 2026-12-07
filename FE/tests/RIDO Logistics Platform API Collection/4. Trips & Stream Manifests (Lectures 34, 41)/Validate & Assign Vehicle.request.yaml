@@ -1,0 +1,31 @@
+$kind: http-request
+name: Validate & Assign Vehicle
+url: "{{baseUrl}}/api/trips/assign"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "vehicleId": "truck-008",
+      "origin": "Ludhiana Central Cargo Hub (Industrial Area-A)",
+      "destination": "Delhi Central Hub (Okhla Industrial Phase-III)",
+      "stops": [
+        { "name": "Rajpura Focal Point Logistics Hub" }
+      ],
+      "cargoWeightKg": 100,
+      "cargoType": "FMCG",
+      "distanceKm": 337.6,
+      "osrmDurationMinutes": 315,
+      "durationProvider": "OSRM"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      var json = pm.response.json();
+      if (json.trip && json.trip.tripCode) {
+          pm.environment.set('tripCode', json.trip.tripCode);
+      }
+    language: text/javascript
+order: 6000
