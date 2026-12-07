@@ -1,0 +1,7 @@
+$kind: http-request
+name: Complete & Release Assigned Trip
+url: "{{baseUrl}}/api/trips/{{tripCode}}/complete"
+method: POST
+headers:
+  Content-Type: application/json
+order: 7000

@@ -1,0 +1,5 @@
+$kind: http-request
+name: Get Logistics & Cost Config
+url: "{{baseUrl}}/api/trips/config"
+method: GET
+order: 5000
