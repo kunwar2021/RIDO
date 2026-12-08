@@ -1,0 +1,17 @@
+$kind: http-request
+name: Health & System Status
+description: Verifies MVC status, Node.js runtime, and MongoDB connection.
+url: "{{baseUrl}}/api/health"
+method: GET
+order: 1000
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status is 200 OK', function () {
+          pm.response.to.have.status(200);
+      });
+      var json = pm.response.json();
+      pm.test('MVC Architecture active', function () {
+          pm.expect(json.success).to.eql(true);
+      });
+    language: text/javascript
