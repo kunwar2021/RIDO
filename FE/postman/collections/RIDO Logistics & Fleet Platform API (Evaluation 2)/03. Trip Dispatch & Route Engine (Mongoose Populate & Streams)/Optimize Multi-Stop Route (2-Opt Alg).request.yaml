@@ -1,0 +1,37 @@
+$kind: http-request
+name: Optimize Multi-Stop Route & Fleet Recommendation
+url: "{{baseUrl}}/api/trips/optimize"
+method: POST
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{authToken}}
+body:
+  type: text
+  content: |-
+    {
+      "origin": "Ludhiana Central Cargo Hub (Industrial Area-A)",
+      "destination": "Delhi Central Hub (Okhla Industrial Phase-III)",
+      "stops": [
+        { "name": "Rajpura Focal Point Logistics Hub" }
+      ],
+      "cargoWeightKg": 100,
+      "cargoType": "FMCG",
+      "distanceKm": 337.6,
+      "osrmDurationMinutes": 315,
+      "durationProvider": "OSRM"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status is 200 OK', function () {
+          pm.response.to.have.status(200);
+      });
+      var json = pm.response.json();
+      pm.test('Route summary & fleet recommendation present', function () {
+          pm.expect(json.success).to.eql(true);
+          pm.expect(json.routeSummary).to.be.an('object');
+          pm.expect(json.bestRecommendation).to.be.an('object');
+          pm.expect(json.savings.savingsInr).to.eql(json.savings.baselineCost - json.savings.recommendedCost);
+      });
+    language: text/javascript
+order: 4000
