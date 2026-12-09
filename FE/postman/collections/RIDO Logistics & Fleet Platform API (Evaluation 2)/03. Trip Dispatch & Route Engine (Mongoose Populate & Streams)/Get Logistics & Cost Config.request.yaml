@@ -1,0 +1,15 @@
+$kind: http-request
+name: Get Logistics & Cost Config
+url: "{{baseUrl}}/api/trips/config"
+method: GET
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status is 200 OK', function () {
+          pm.response.to.have.status(200);
+      });
+      var json = pm.response.json();
+      pm.expect(json.success).to.eql(true);
+      pm.expect(json.config).to.have.property('costs');
+    language: text/javascript
+order: 5000
