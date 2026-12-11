@@ -1,35 +1,106 @@
-﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300">
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 340" width="1280" height="340">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#0b1120"/>
-      <stop offset="60%" stop-color="#111827"/>
-      <stop offset="100%" stop-color="#1e293b"/>
+      <stop offset="0%" stop-color="#060913"/>
+      <stop offset="55%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#172036"/>
     </linearGradient>
-    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#ea580c"/>
-      <stop offset="50%" stop-color="#f97316"/>
+    <linearGradient id="topBar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#f97316"/>
+      <stop offset="50%" stop-color="#fb923c"/>
       <stop offset="100%" stop-color="#10b981"/>
     </linearGradient>
+    <radialGradient id="glowOrange" cx="18%" cy="45%" r="48%">
+      <stop offset="0%" stop-color="#f97316" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#f97316" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowTeal" cx="85%" cy="55%" r="45%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="routeStroke" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="50%" stop-color="#f97316"/>
+      <stop offset="100%" stop-color="#ef4444"/>
+    </linearGradient>
   </defs>
-  <rect width="1200" height="300" rx="18" fill="url(#bg)"/>
-  <rect x="0" y="0" width="1200" height="6" rx="3" fill="url(#accent)"/>
-  <g stroke="#1e293b" stroke-width="1" opacity="0.6">
-    <line x1="0" y1="60" x2="1200" y2="60"/><line x1="0" y1="120" x2="1200" y2="120"/>
-    <line x1="0" y1="180" x2="1200" y2="180"/><line x1="0" y1="240" x2="1200" y2="240"/>
-    <line x1="200" y1="0" x2="200" y2="300"/><line x1="400" y1="0" x2="400" y2="300"/>
-    <line x1="600" y1="0" x2="600" y2="300"/><line x1="800" y1="0" x2="800" y2="300"/>
-    <line x1="1000" y1="0" x2="1000" y2="300"/>
+
+  <!-- Canvas & ambient lighting -->
+  <rect width="1280" height="340" rx="20" fill="url(#bg)"/>
+  <rect width="1280" height="340" rx="20" fill="url(#glowOrange)"/>
+  <rect width="1280" height="340" rx="20" fill="url(#glowTeal)"/>
+  <rect x="0" y="0" width="1280" height="5" rx="2.5" fill="url(#topBar)"/>
+
+  <!-- Subtle architectural grid -->
+  <g stroke="#1e293b" stroke-width="1" opacity="0.5">
+    <line x1="0" y1="68" x2="1280" y2="68"/>
+    <line x1="0" y1="136" x2="1280" y2="136"/>
+    <line x1="0" y1="204" x2="1280" y2="204"/>
+    <line x1="0" y1="272" x2="1280" y2="272"/>
+    <line x1="160" y1="0" x2="160" y2="340"/>
+    <line x1="320" y1="0" x2="320" y2="340"/>
+    <line x1="480" y1="0" x2="480" y2="340"/>
+    <line x1="640" y1="0" x2="640" y2="340"/>
+    <line x1="800" y1="0" x2="800" y2="340"/>
+    <line x1="960" y1="0" x2="960" y2="340"/>
+    <line x1="1120" y1="0" x2="1120" y2="340"/>
   </g>
-  <rect x="64" y="54" width="14" height="14" rx="3" fill="#f97316"/>
-  <rect x="84" y="54" width="14" height="14" rx="3" fill="#10b981"/>
-  <rect x="104" y="54" width="14" height="14" rx="3" fill="#38bdf8"/>
-  <text x="64" y="138" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="68" font-weight="900" fill="#ffffff" letter-spacing="4">RIDO</text>
-  <text x="66" y="182" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="22" font-weight="700" fill="#f97316" letter-spacing="1.5">AUTONOMOUS FLEET AI COPILOT &amp; LOGISTICS PLATFORM</text>
-  <text x="66" y="220" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="16" fill="#94a3b8">React 19  •  Express MVC  •  MongoDB  •  OSRM &amp; Leaflet Routing  •  Deterministic Cost &amp; Assignment Engines</text>
-  <rect x="850" y="65" width="286" height="170" rx="14" fill="#0f172a" stroke="#334155" stroke-width="2"/>
-  <path d="M882 186 Q940 96 1005 152 T1104 106" fill="none" stroke="#10b981" stroke-width="4" stroke-linecap="round" stroke-dasharray="8 6"/>
-  <circle cx="882" cy="186" r="8" fill="#10b981"/>
-  <circle cx="1005" cy="152" r="7" fill="#f97316"/>
-  <circle cx="1104" cy="106" r="8" fill="#ef4444"/>
-  <text x="876" y="218" font-family="Consolas, monospace" font-size="13" fill="#cbd5e1">OSRM + 6 ENGINES LIVE</text>
+
+  <!-- Top status pill -->
+  <rect x="64" y="42" width="290" height="30" rx="15" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+  <circle cx="84" cy="57" r="5" fill="#10b981"/>
+  <text x="100" y="62" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="12" font-weight="700" fill="#cbd5e1" letter-spacing="1.2">AUTONOMOUS FLEET AI COPILOT</text>
+
+  <!-- Brand title -->
+  <text x="64" y="152" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="78" font-weight="900" fill="#ffffff" letter-spacing="5">RIDO</text>
+  <text x="292" y="148" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="24" font-weight="600" fill="#f97316">Logistics &amp; Fleet Intelligence</text>
+
+  <!-- Subtitle -->
+  <text x="66" y="196" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="18" fill="#cbd5e1">Multi-Stop OSRM Corridor Routing  •  EV &amp; Diesel Unit Economics  •  Real-Time Dispatch</text>
+
+  <!-- Milestone pills -->
+  <g transform="translate(66, 232)">
+    <rect x="0" y="0" width="144" height="34" rx="8" fill="#111827" stroke="#334155" stroke-width="1.2"/>
+    <circle cx="18" cy="17" r="4.5" fill="#38bdf8"/>
+    <text x="30" y="22" font-family="Consolas, monospace" font-size="13" font-weight="700" fill="#e2e8f0">CE1 Client</text>
+
+    <rect x="158" y="0" width="154" height="34" rx="8" fill="#111827" stroke="#334155" stroke-width="1.2"/>
+    <circle cx="176" cy="17" r="4.5" fill="#f97316"/>
+    <text x="188" y="22" font-family="Consolas, monospace" font-size="13" font-weight="700" fill="#e2e8f0">CE2 REST API</text>
+
+    <rect x="326" y="0" width="186" height="34" rx="8" fill="#111827" stroke="#10b981" stroke-width="1.2"/>
+    <circle cx="344" cy="17" r="4.5" fill="#10b981"/>
+    <text x="356" y="22" font-family="Consolas, monospace" font-size="13" font-weight="700" fill="#a7f3d0">FE React + Engines</text>
+  </g>
+
+  <!-- Right-side interactive telemetry card -->
+  <g transform="translate(836, 44)">
+    <rect x="0" y="0" width="380" height="252" rx="16" fill="#0b1120" stroke="#334155" stroke-width="1.5"/>
+    <text x="22" y="34" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#94a3b8" letter-spacing="1.2">CORRIDOR OPTIMIZATION ENGINE</text>
+    <rect x="292" y="18" width="66" height="22" rx="11" fill="#064e3b" stroke="#10b981" stroke-width="1"/>
+    <text x="308" y="33" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#34d399">LIVE</text>
+
+    <!-- Corridor Path -->
+    <path d="M36 164 C95 76, 152 170, 210 116 S296 74, 344 90" fill="none" stroke="url(#routeStroke)" stroke-width="4" stroke-linecap="round" stroke-dasharray="9 6"/>
+    <circle cx="36" cy="164" r="8" fill="#10b981" stroke="#064e3b" stroke-width="3"/>
+    <circle cx="210" cy="116" r="7" fill="#f97316" stroke="#7c2d12" stroke-width="3"/>
+    <circle cx="344" cy="90" r="8" fill="#ef4444" stroke="#7f1d1d" stroke-width="3"/>
+
+    <text x="24" y="190" font-family="Consolas, monospace" font-size="11" fill="#cbd5e1">ORIGIN</text>
+    <text x="178" y="142" font-family="Consolas, monospace" font-size="11" fill="#fed7aa">WAYPOINT</text>
+    <text x="296" y="72" font-family="Consolas, monospace" font-size="11" fill="#fecaca">DEST HUB</text>
+
+    <!-- Bottom telemetry strip -->
+    <rect x="20" y="202" width="106" height="34" rx="7" fill="#111827" stroke="#1e293b"/>
+    <text x="30" y="217" font-family="Consolas, monospace" font-size="10" fill="#94a3b8">ENGINES</text>
+    <text x="30" y="230" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#ffffff">6 Modules</text>
+
+    <rect x="136" y="202" width="106" height="34" rx="7" fill="#111827" stroke="#1e293b"/>
+    <text x="146" y="217" font-family="Consolas, monospace" font-size="10" fill="#94a3b8">ROUTING</text>
+    <text x="146" y="230" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#38bdf8">OSRM Live</text>
+
+    <rect x="252" y="202" width="108" height="34" rx="7" fill="#111827" stroke="#1e293b"/>
+    <text x="262" y="217" font-family="Consolas, monospace" font-size="10" fill="#94a3b8">UNIT ECON</text>
+    <text x="262" y="230" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#34d399">EV / ICE</text>
+  </g>
 </svg>
