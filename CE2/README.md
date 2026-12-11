@@ -1,27 +1,33 @@
-﻿# RIDO — Continuous Evaluation 2 (`CE2`)
+﻿# RIDO — Milestone 2 (`CE2`)
 
-**Course:** `24CAI0303` — Back End Engineering (Lectures 25–48)
-**Milestone:** Node.js, Express.js REST API, JWT Auth, MongoDB/Mongoose, Postman, & Intro to React (Vite)
+**Stage:** Backend Engineering & Full-Stack Integration (Node.js, Express.js, MongoDB, JWT, React Intro)
 
 ---
 
-## Syllabus Coverage (Lectures 25–48)
+## Overview
 
-- **Async JS & REST Consumption (L25–30):** Promises, `async`/`await`, Fetch API integration, JSON error handling (`frontend/js/`, `js/api_service.js`).
-- **Node.js Core & Express.js MVC (L31–40):** Event loop, `fs`/`path`/Streams/Buffers (`backend/core/`), HTTP lifecycle, Express routing, custom middleware, validation (`express-validator`), JWT + `bcryptjs` authentication, role-based protected routes, Multer file uploads, and Postman test automation (`backend/`, `postman/`, `tests/`).
-- **MongoDB & Mongoose (L41):** MongoDB Atlas + Mongoose schemas, models, validation, and `.populate()` relationships (`backend/models/`).
-- **Introduction to React (L42–48):** Vite + React starter architecture, JSX fundamentals, reusable functional components, props, `useState`, and controlled forms (`react-frontend/`).
+`CE2` extends **RIDO** with a structured **Node.js + Express MVC** backend, MongoDB/Mongoose data models, role-based JWT authentication, file upload support, API test automation via Postman, and an introductory Vite + React workspace.
 
-## Structure
+## Key Features
+
+- **Express MVC REST API (`backend/`):** Structured controllers, routes, middleware, validation (`express-validator`), and rate limiting.
+- **Authentication & Security:** Password hashing with `bcryptjs`, stateless JWT tokens, and role-protected endpoints.
+- **MongoDB & Mongoose Layer:** Persistent `User`, `Vehicle`, and `Trip` schemas with relational `.populate()` queries and automatic connection handling.
+- **Node.js Core Utilities (`backend/core/`):** File system, path, streams/buffers (CSV export), and event-loop diagnostics.
+- **Multer File Uploads:** Support for Proof-of-Delivery (POD) and fleet media uploads.
+- **React Component Scaffold (`react-frontend/`):** Modular Vite + React setup introducing JSX components, props, state hooks, and controlled forms.
+- **Postman & Automated Checks (`postman/`, `tests/`):** Pre-configured collections and assertion scripts for API verification.
+
+## Directory Structure
 
 ```text
 CE2/
 ├── backend/         # Node.js + Express MVC REST API + Mongoose models + JWT + Multer
-├── frontend/        # Vanilla JS / HTML client wired to Express APIs
-├── react-frontend/  # React (Vite) component introduction (Lectures 42-48)
-├── postman/         # Postman collections & environments
-├── tests/           # Endpoint & evaluation test scripts
-└── docs/            # Evaluation 2 API & Viva guides
+├── frontend/        # API-integrated HTML/CSS/JS client
+├── react-frontend/  # Vite + React modular component app
+├── postman/         # Postman collections & environment templates
+├── tests/           # API integration & verification scripts
+└── docs/            # Milestone reference documentation
 ```
 
 ## Run Locally
@@ -30,4 +36,5 @@ CE2/
 cd CE2/backend
 npm install
 npm start
+# Server listens on http://localhost:5000
 ```

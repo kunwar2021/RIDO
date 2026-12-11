@@ -1,26 +1,30 @@
-﻿# RIDO — Final Evaluation (`FE`)
+﻿# RIDO — Milestone 3 (`FE`)
 
-**Course:** `24CAI0303` — Back End Engineering (Lectures 49–60 — Full Syllabus)
-**Milestone:** Full-Stack MERN + React 19 SPA + 6 Centralized Logistics Engines + Vercel Serverless Deployment
+**Stage:** Production Full-Stack React 19 SPA & Centralized Calculation Engines
 
 ---
 
-## Syllabus Coverage (Lectures 49–60 & Full Stack)
+## Overview
 
-- **Advanced React & SPA Routing (L49–53):** Conditional rendering, dynamic keys, `useEffect()` API synchronization, `BrowserRouter`, `Routes`, nested & protected route guards (`frontend/src/App.jsx`, `frontend/src/components/ProtectedRoute.jsx`).
-- **Global State, Axios & Tailwind CSS (L54–57):** React Context API (`AuthContext.jsx`), centralized Axios client with JWT interceptors (`frontend/src/services/api.js`), Tailwind CSS responsive dashboards, Login/Register/Quick-Test auth UI.
-- **Full-Stack Express + MongoDB Integration (L58–60):** Protected JWT flows, rate limiting, CORS, hybrid MongoDB Atlas / local fallback (`backend/config/db.js`), Vercel serverless entry (`api/index.js`, `vercel.json`), and Postman verification.
+`FE` represents the complete full-stack **RIDO** platform: a responsive **React 19 + Tailwind CSS + Vite** single-page application integrated with an **Express.js + MongoDB** backend driven by six deterministic calculation engines, full assignment validation, serverless deployment support, and automated unit/integration test suites.
 
-## Centralized Deterministic Calculation Engines (`FE/backend/services/`)
+## Centralized Backend Engines (`backend/services/`)
 
-1. **`RouteEngine.js`** — Uses live OSRM road distances & driving durations (`drivingMinutes`), adds stop dwell, loading/unloading, and mandatory breaks (`totalDurationMinutes`), with explicit fallback (`55 km/h`) only if OSRM is unavailable.
-2. **`CostCalculationEngine.js`** — Additive trip total: `Energy Cost + Toll Cost + Driver Allowance + Maintenance Cost + Driver Earnings + Operational Overhead` for both EV (`kWh/km`) and Diesel (`km/L`) fleets.
-3. **`DriverMatchingEngine.js`** — Checks driver availability, conflict-free status, license match, rating, on-time rate, and pickup ETA.
-4. **`FleetRecommendationEngine.js`** — Enforces hard operational constraints (availability, payload capacity, cargo compatibility, range) before scoring and building factual explanations.
-5. **`SavingsCalculationEngine.js`** — Computes `Savings = Baseline Trip Cost - Recommended Trip Cost` dynamically against an explicit comparison vehicle/baseline.
-6. **`AssignmentValidationEngine.js`** — Re-validates capacity, compatibility, and availability before `POST /api/trips/assign`, prevents duplicate assignments, and releases resources on `POST /api/trips/:tripCode/complete`.
+| Engine | Responsibility |
+| :--- | :--- |
+| **`RouteEngine.js`** | Uses live OSRM road distance and driving duration (`drivingMinutes`), adds stop dwell, loading/unloading, and driver breaks (`totalDurationMinutes`), with a clear fallback (`55 km/h`) only if external routing is unavailable. |
+| **`CostCalculationEngine.js`** | Computes `Total Trip Cost = Energy Cost + Toll Cost + Driver Allowance + Maintenance Cost + Driver Earnings + Operational Overhead` across EV (`kWh/km`) and Diesel (`km/L`) fleets. |
+| **`DriverMatchingEngine.js`** | Evaluates driver availability, active-trip conflicts, certification compatibility, rating, on-time rate, and pickup ETA. |
+| **`FleetRecommendationEngine.js`** | Filters out unavailable units, overloaded trucks, incompatible cargo vehicles, and range violations before ranking and generating transparent metric-based explanations. |
+| **`SavingsCalculationEngine.js`** | Computes dynamic `Savings = Baseline Trip Cost - Recommended Trip Cost` against an explicit comparison vehicle/baseline. |
+| **`AssignmentValidationEngine.js`** | Enforces atomic pre-dispatch checks (`POST /api/trips/assign`), prevents duplicate assignments, and releases resources upon completion (`POST /api/trips/:tripCode/complete`). |
 
-## Quick Start & Tests
+## Frontend Architecture (`frontend/`)
+
+- **React 19 + Vite + Tailwind CSS:** Preserves the complete visual identity, interactive corridor maps (Leaflet + OSRM), dark/light operational dashboards, and responsive layouts.
+- **SPA Routing & State (`src/`):** Client-side navigation via `react-router-dom` with protected role routes, global auth state via Context API (`AuthContext.jsx`), and centralized Axios interceptors (`src/services/api.js`).
+
+## Run Locally & Test
 
 ```bash
 # Terminal 1 — Backend (http://localhost:5000)
@@ -33,7 +37,7 @@ cd FE/frontend
 npm install
 npm run dev
 
-# Run deterministic engine & live API verification suites
+# Automated Verification
 cd FE/backend
 NODE_ENV=test node ../tests/test_audit_engines.js
 node ../tests/test_api_endpoints.js

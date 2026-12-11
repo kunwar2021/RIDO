@@ -1,29 +1,32 @@
-﻿# RIDO — Continuous Evaluation 1 (`CE1`)
+﻿# RIDO — Milestone 1 (`CE1`)
 
-**Course:** `24CAI0303` — Back End Engineering (Lectures 1–24)
-**Milestone:** Pure Client-Side Web Application (HTML5, CSS3, Modern ES6 JavaScript, DOM, LocalStorage)
+**Stage:** Client-Side Web Application (HTML5, CSS3, ES6+ JavaScript, Browser Storage)
 
 ---
 
-## Syllabus Coverage (Lectures 1–24)
+## Overview
 
-- **JavaScript Fundamentals (L1–10):** `var` / `let` / `const`, type conversion, arithmetic & logical operators, loops, function declarations & expressions, arrow functions, lexical scope, and arrays (`js/config.js`, `js/utils.js`, `js/scenarios.js`).
-- **Arrays, Higher-Order Functions & Objects (L11–16):** `map`, `filter`, `reduce`, `forEach`, `sort`, nested fleet/trip objects, destructuring, and static fleet datasets (`vehicles.json`, `js/fleet.js`, `js/analytics.js`).
-- **DOM Manipulation, Events & Validation (L17–22):** `querySelector`, dynamic card rendering, form submission with `preventDefault()`, inline validation errors, and interactive modals (`index.html`, `admin-dashboard.html`, `js/ui.js`, `js/app.js`).
-- **Browser Storage & ES6 Features (L23–24):** `localStorage` and `sessionStorage` persistence (`js/storage.js`, `js/state.js`), template literals, spread/rest operators, default parameters.
+`CE1` is the foundational frontend implementation of **RIDO**, built with vanilla HTML, CSS, and modular ES6+ JavaScript with zero server dependency. It provides an interactive logistics landing experience, route planner, fleet catalog view, simulated dispatch workflows, and admin dashboard backed by JSON data and browser storage.
 
-## Structure
+## Key Features
+
+- **Modular ES6 Architecture (`js/`):** Dedicated modules for configuration, location handling, route optimization, fleet state, analytics, map visualization, UI rendering, and utilities.
+- **Interactive Route & Fleet UI:** Multi-stop route builder, cargo & weight inputs, truck/driver recommendation cards, and dark/light admin views (`index.html`, `admin-dashboard.html`, `admin-login.html`).
+- **Client-Side Persistence:** Reads vehicle specifications from `vehicles.json` and persists user state and trips via `localStorage` and `sessionStorage` (`js/storage.js`, `js/state.js`).
+- **Form Validation & Events:** Dynamic DOM updates, form validation feedback, modal previews, and telemetry views.
+
+## Directory Structure
 
 ```text
 CE1/
-├── index.html             # Primary Logistics & Route Optimizer UI
-├── admin-dashboard.html   # Fleet Admin Dashboard view
-├── admin-login.html       # Client-side Admin Login UI
-├── style.css / admin.css  # Custom styling and responsive layout
+├── index.html             # Main landing & route optimizer interface
+├── admin-dashboard.html   # Fleet management dashboard view
+├── admin-login.html       # Portal login screen
+├── style.css / admin.css  # Application & dashboard stylesheets
 ├── script.js              # Entry script
 ├── vehicles.json          # Initial vehicle catalog JSON
-├── assets/ & images/      # Vehicle, driver, and UI media assets
-└── js/                    # Modular vanilla JS (optimizer, fleet, state, storage, map, ui)
+├── assets/ & images/      # Visual assets, vehicle photos & driver portraits
+└── js/                    # Modular vanilla JS engines & UI helpers
 ```
 
 ## Run Locally
@@ -31,5 +34,5 @@ CE1/
 ```bash
 cd CE1
 npx serve .
-# or: python -m http.server 5500
+# Alternative: python -m http.server 5500
 ```
