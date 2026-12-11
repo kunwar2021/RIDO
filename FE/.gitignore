@@ -27,3 +27,8 @@ Thumbs.db
 *.sublime-workspace
 
 postman/.dependencies/
+
+# Build output
+dist/
+frontend/dist/
+

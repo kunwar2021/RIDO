@@ -37,7 +37,14 @@
   --accent-purple: #8b5cf6;
   --accent-cyan: #0284c7;
   --accent-teal: #0d9488;
+}
 
+/* Hide admin pricing panel from regular user-facing route optimizer UI */
+.admin-pricing-panel {
+  display: none !important;
+}
+
+:root {
   /* Dimensions & Spacing */
   --sidebar-width: 260px;
   --header-height: 56px;
@@ -524,11 +531,13 @@ img[src*="logo.png"] {
 input::placeholder,
 textarea::placeholder {
   color: #94a3b8 !important;
+  opacity: 1 !important;
 }
 
 [data-theme="light"] input::placeholder,
 [data-theme="light"] textarea::placeholder {
   color: #475569 !important;
+  opacity: 1 !important;
 }
 
 .hub-pill {
@@ -6797,7 +6806,7 @@ label {
 /* PREMIUM APPLE/VERCEL-STYLE FLOATING NAVIGATION BAR                           */
 /* ============================================================================ */
 .main-nav-pill-container {
-  display: flex;
+  display: flex !important;
   align-items: center;
   gap: 0.35rem;
   background: rgba(241, 245, 249, 0.95);
@@ -6808,6 +6817,8 @@ label {
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   transition: all 0.2s ease;
+  visibility: visible !important;
+  opacity: 1 !important;
   max-width: 100%;
   overflow-x: auto;
   scrollbar-width: none;
@@ -8015,208 +8026,33 @@ img, svg, canvas {
   pointer-events: none;
 }
 
-/* Hide floating nav pills completely on Public Landing Page / Guest Mode */
-body.role-guest .main-nav-pill-container,
-body.on-landing-view .main-nav-pill-container,
-body:not(.role-company):not(.role-driver) .main-nav-pill-container {
-  display: none !important;
-  visibility: hidden !important;
-  opacity: 0 !important;
-  pointer-events: none !important;
+/* ==========================================================================
+   Real-Time Traffic Visualization & Incident Markers
+   ========================================================================== */
+.traffic-incident-pin {
+  animation: pulseTrafficIncident 2s infinite ease-in-out;
 }
 
-body.role-guest #mobile-bottom-nav,
-body.on-landing-view #mobile-bottom-nav,
-body:not(.role-company):not(.role-driver) #mobile-bottom-nav {
-  display: none !important;
+@keyframes pulseTrafficIncident {
+  0% {
+    transform: scale(0.95);
+    filter: drop-shadow(0 0 0 rgba(239, 68, 68, 0.6));
+  }
+  50% {
+    transform: scale(1.1);
+    filter: drop-shadow(0 0 8px rgba(239, 68, 68, 0.8));
+  }
+  100% {
+    transform: scale(0.95);
+    filter: drop-shadow(0 0 0 rgba(239, 68, 68, 0));
+  }
 }
 
-
-/* ============================================================================ */
-/* ROUTELOGIC ENTERPRISE CONTROL TOWER & SAAS DASHBOARD STYLES                  */
-/* ============================================================================ */
-.control-tower-wrapper {
-  display: flex;
-  min-height: calc(100vh - 70px);
-  background: #f8fafc;
-  color: #0f172a;
-}
-
-.control-tower-sidebar {
-  width: 250px;
-  background: #ffffff;
-  border-right: 1px solid #e2e8f0;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: 1.25rem 1rem;
-  flex-shrink: 0;
-}
-
-.ct-nav-group-label {
-  font-size: 0.65rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  color: #94a3b8;
-  text-transform: uppercase;
-  margin: 1.2rem 0 0.4rem 0.6rem;
-}
-
-.ct-nav-item {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0.55rem 0.75rem;
-  border-radius: 0.75rem;
-  font-size: 0.825rem;
-  font-weight: 600;
-  color: #475569;
-  transition: all 0.15s ease;
-  cursor: pointer;
-  border: none;
-  background: transparent;
-  width: 100%;
-  text-align: left;
-}
-
-.ct-nav-item:hover {
-  background: #f1f5f9;
-  color: #0f172a;
-}
-
-.ct-nav-item.active {
-  background: #fff7ed;
-  color: #ea580c;
-  font-weight: 700;
-}
-
-.ct-nav-item.active svg {
-  color: #ea580c;
-}
-
-.ct-kpi-card {
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 1rem;
-  padding: 1.25rem;
-  box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+#map-traffic-legend {
+  box-shadow: 0 4px 16px -2px rgba(15, 23, 42, 0.12);
   transition: all 0.2s ease;
 }
-
-.ct-kpi-card:hover {
-  border-color: #fdba74;
-  box-shadow: 0 4px 12px -2px rgba(234, 88, 12, 0.08);
-}
-
-.ct-manifest-table th {
-  font-size: 0.7rem;
-  font-weight: 800;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: #64748b;
-  padding: 0.75rem 1rem;
-  border-bottom: 1px solid #e2e8f0;
-  background: #f8fafc;
-}
-
-.ct-manifest-table td {
-  padding: 0.85rem 1rem;
-  font-size: 0.8rem;
-  border-bottom: 1px solid #f1f5f9;
-}
-
-.ct-manifest-table tr:hover td {
-  background: #f8fafc;
-}
-
-.ct-route-card {
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 1rem;
-  padding: 1rem;
-  box-shadow: 0 1px 2px rgba(0,0,0,0.03);
-  transition: all 0.2s ease;
-}
-
-.ct-route-card:hover {
-  border-color: #cbd5e1;
-  box-shadow: 0 6px 16px -4px rgba(15, 23, 42, 0.06);
-}
-
-
-/* ============================================================================ */
-/* ENTERPRISE UNIFIED APP SHELL & SIDEBAR                                       */
-/* ============================================================================ */
-#rido-app-shell {
-  display: flex;
-  transition: all 0.2s ease-in-out;
-}
-
-#rido-persistent-sidebar {
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
-  scrollbar-width: thin;
-}
-
-#rido-persistent-sidebar::-webkit-scrollbar {
-  width: 4px;
-}
-
-#rido-persistent-sidebar::-webkit-scrollbar-thumb {
-  background: #e2e8f0;
-  border-radius: 4px;
-}
-
-.sidebar-nav-btn {
-  font-family: inherit;
-  user-select: none;
-  border: none;
-  outline: none;
-  font-size: 0.825rem;
-}
-
-.sidebar-nav-btn:hover {
-  transform: translateX(2px);
-}
-
-.sidebar-nav-btn:active {
-  transform: scale(0.98);
-}
-
-
-/* Hide notification bell, search pills, and mobile bottom nav before login / on landing */
-body.role-guest #notif-toggle-btn,
-body.on-landing-view #notif-toggle-btn,
-body:not(.role-company):not(.role-driver) #notif-toggle-btn,
-body.role-guest .nav-search-pill,
-body.on-landing-view .nav-search-pill,
-body:not(.role-company):not(.role-driver) .nav-search-pill,
-body.role-guest button[onclick*="openCommandPalette"],
-body.on-landing-view button[onclick*="openCommandPalette"],
-body:not(.role-company):not(.role-driver) button[onclick*="openCommandPalette"] {
-  display: none !important;
-  visibility: hidden !important;
-  opacity: 0 !important;
-  pointer-events: none !important;
-}
-
-/* Hide enterprise shell and left sidebar on public landing and auth views, or for guests */
-body.role-guest #rido-app-shell,
-body.on-landing-view #rido-app-shell,
-body.on-auth-view #rido-app-shell,
-body:not(.role-company):not(.role-driver) #rido-app-shell,
-body.role-guest #rido-persistent-sidebar,
-body.on-landing-view #rido-persistent-sidebar,
-body.on-auth-view #rido-persistent-sidebar,
-body:not(.role-company):not(.role-driver) #rido-persistent-sidebar {
-  display: none !important;
-  visibility: hidden !important;
-  pointer-events: none !important;
-}
-
-/* Strictly hide site header and mobile bottom nav on the dedicated Authentication view */
-body.on-auth-view header,
-body.on-auth-view #mobile-bottom-nav {
-  display: none !important;
-  visibility: hidden !important;
-  pointer-events: none !important;
+#map-traffic-legend:hover {
+  background: rgba(255, 255, 255, 1);
+  transform: translateY(-1px);
 }

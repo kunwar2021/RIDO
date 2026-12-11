@@ -2,55 +2,51 @@
   <img src="./docs/rido-banner.svg" alt="RIDO — Autonomous Fleet AI Copilot Banner" width="100%" />
 </p>
 
-# RIDO — Intelligent Fleet Optimization & Logistics Operations Platform
+# RIDO — Autonomous Fleet AI Copilot & Logistics Platform
 
-RIDO is a full-stack **MERN + OSRM/Leaflet** autonomous fleet planning, route optimization, cost modeling, and real-time dispatch platform organized cleanly by academic evaluation milestone.
+RIDO is a full-stack **MERN + OSRM/Leaflet** autonomous fleet planning, route optimization, deterministic cost modeling, and real-time dispatch platform structured strictly across the **Chitkara University `24CAI0303` (Back End Engineering)** evaluation milestones.
 
 ---
 
-## Evaluation Folders
+## Course Plan & Milestone Structure
 
-| Folder | Milestone | Summary | Live / Stack |
+| Folder | Assessment Milestone | Course Plan Lectures | Architecture & Key Deliverables |
 | :--- | :--- | :--- | :--- |
-| **[`CE2/`](./CE2)** | **Continuous Evaluation 2** | MVC Express APIs, JWT auth, MongoDB/Mongoose schemas, Node.js runtime diagnostics, HTML/CSS/JS UI, early `react-frontend/` scaffold, and Streamlit AI assistant | Node.js, Express, MongoDB, HTML/JS, Render (`rido-90qc.onrender.com`) |
-| **[`FE/`](./FE)** | **Final Evaluation** | Full React 19 UI conversion, Vercel serverless Express API handler (`api/index.js`), 6 centralized deterministic logistics & costing engines, MongoDB Atlas/Local hybrid persistence, audit test suite, and updated Postman collection | React 19, Vite, Tailwind, Express 5, OSRM, Leaflet, MongoDB Atlas (`rido-react-website.vercel.app`) |
-| **[`docs/`](./docs)** | **Documentation** | REST API documentation, viva preparation guide, and Final Evaluation audit & engine architecture notes | Markdown Specs |
+| **[`CE1/`](./CE1)** | **Continuous Assessment-1** | **Lectures 1–24** | Pure HTML5, CSS3, ES6 JavaScript, HOFs (`map`/`filter`/`reduce`), JSON fleet catalogs, DOM manipulation, form validation, `localStorage` & `sessionStorage` state |
+| **[`CE2/`](./CE2)** | **Continuous Assessment-2** | **Lectures 25–48** | Async JS (`fetch`, Promises, `async`/`await`), Node.js core (`fs`, `path`, Streams, EventEmitter), Express MVC REST APIs, JWT + `bcryptjs` auth, Multer uploads, MongoDB/Mongoose, Postman suites, and Intro to React (Vite/JSX/Props/`useState`) |
+| **[`FE/`](./FE)** | **Final Assessment (Full Syllabus)** | **Lectures 49–60** | Full React 19 SPA (`BrowserRouter`, protected routes, `Context API`, `useEffect`, Axios, Tailwind CSS), Express MVC + MongoDB Atlas/Local hybrid persistence, 6 centralized audit & costing engines, Vercel serverless handler (`api/index.js`), Postman (`25/25`), and deterministic test suites |
+| **[`docs/`](./docs)** | **Project Documentation** | **Reference** | Banner artwork, REST API specification, Viva defense guide, and Final Evaluation audit architecture |
 
 ---
 
-## What Changed in Final Evaluation (`FE/`)
+## Core Backend Engines (`FE/`)
 
-1. **Full React 19 Frontend (`FE/frontend/`)**: Preserved the entire RIDO UI, animations, interactive Leaflet/OSRM corridor maps, and modals while unifying state & API calls via Axios (`src/services/api.js`).
-2. **Centralized Calculation Engines (`FE/backend/services/`)**:
-   - **Route Engine**: Real OSRM / Google Routes duration prioritized over fixed average speed, distinguishing **Driving Time** vs **Total Trip Duration** (stops + loading/unloading + driver breaks).
-   - **Cost Engine**: Exact transparent additive formula (`Energy Cost + Toll Cost + Driver Allowance + Maintenance Cost + Driver Earnings + Operational Overhead`) supporting both EV (`kWh/km`) and Diesel (`km/L`) fleets.
-   - **Fleet & Driver Recommendation Engine**: Excludes unavailable units/drivers, overloaded vehicles, and incompatible cargo; scores and explains recommendations strictly from computed metrics.
-   - **Savings Engine**: Dynamic `Baseline Trip Cost - Recommended Trip Cost` with explicit baseline identification.
-   - **Assignment Validation Engine**: Atomic pre-dispatch verification (`POST /api/trips/assign`) and completion release (`POST /api/trips/:tripCode/complete`).
-3. **Testing & Postman (`FE/tests/`, `FE/postman/`)**:
-   - `tests/test_audit_engines.js` — unit & HTTP integration validation across all 6 engines (`9/9` passing)
-   - `tests/test_api_endpoints.js` — live REST endpoint suite (`14/14` passing)
-   - Updated Postman collection & environment (`25/25` verified)
+- **`RouteEngine`**: Prioritizes real OSRM / road distances & durations and cleanly separates **Driving Time** from **Total Trip Duration** (intermediate stops, loading/unloading, driver breaks).
+- **`CostCalculationEngine`**: Transparent additive formula (`Energy Cost + Toll Cost + Driver Allowance + Maintenance Cost + Driver Earnings + Operational Overhead`) supporting EV (`kWh/km`) and ICE (`km/L`) fleets.
+- **`FleetRecommendationEngine` & `DriverMatchingEngine`**: Enforces hard payload, availability, and cargo compatibility constraints before ranking and generating data-backed explanations.
+- **`SavingsCalculationEngine`**: Dynamic `Savings = Baseline Trip Cost - Recommended Trip Cost` comparison with explicit baseline identification.
+- **`AssignmentValidationEngine`**: Pre-dispatch validation on `POST /api/trips/assign` plus resource release on `POST /api/trips/:tripCode/complete`.
 
 ---
 
-## Quick Start (Final Evaluation — `FE/`)
+## Quick Start (`FE/`)
 
 ```bash
-# 1. Backend
+# 1. Start Express API (http://localhost:5000)
 cd FE/backend
 npm install
 node server.js
 
-# 2. Frontend (separate terminal)
+# 2. Start React 19 SPA (http://localhost:3000)
 cd FE/frontend
 npm install
 npm run dev
 ```
 
-Run the audit test suite:
+Run verification suites:
 
 ```bash
 cd FE/backend
 NODE_ENV=test node ../tests/test_audit_engines.js
+node ../tests/test_api_endpoints.js
 ```

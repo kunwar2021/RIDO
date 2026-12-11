@@ -1,0 +1,19 @@
+{
+  "name": "logiroute-rido",
+  "version": "2.0.0",
+  "description": "LogiRoute RIDO - AI Dynamic Logistics & Multi-Stop Route Co-Optimization Engine",
+  "main": "index.html",
+  "scripts": {
+    "start": "python -m http.server 5500",
+    "deploy": "vercel --prod"
+  },
+  "keywords": [
+    "logistics",
+    "route-optimization",
+    "fastag",
+    "fleet-management",
+    "rido"
+  ],
+  "author": "LogiRoute",
+  "license": "ISC"
+}
