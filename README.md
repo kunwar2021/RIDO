@@ -1,15 +1,15 @@
 ﻿<p align="center">
-  <img src="./docs/rido-banner.svg" alt="RIDO — Autonomous Fleet AI Copilot & Logistics Platform" width="100%" />
+  <img src="docs/rido-banner.svg" alt="RIDO — Autonomous Fleet AI Copilot & Logistics Platform" width="100%" />
 </p>
 
 <h1 align="center">RIDO — Autonomous Fleet AI Copilot &amp; Logistics Platform</h1>
 
 <p align="center">
-  An end-to-end intelligent fleet optimization, multi-stop route planning, deterministic cost modeling, and dispatch management platform.
+  An end-to-end platform for intelligent fleet optimization, multi-stop route planning, deterministic cost modeling, and real-time dispatch management.
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Stages-CE1%20%7C%20CE2%20%7C%20FE-f97316?style=for-the-badge" alt="Stages CE1 CE2 FE" />
+  <img src="https://img.shields.io/badge/Milestones-CE1%20%7C%20CE2%20%7C%20FE-f97316?style=for-the-badge" alt="Milestones CE1 CE2 FE" />
   <img src="https://img.shields.io/badge/Frontend-HTML5%20%7C%20React%2019%20%7C%20Tailwind-0f172a?style=for-the-badge" alt="Frontend Stack" />
   <img src="https://img.shields.io/badge/Backend-Node.js%20%7C%20Express%20MVC-10b981?style=for-the-badge" alt="Backend Stack" />
   <img src="https://img.shields.io/badge/Database-MongoDB%20%26%20Mongoose-15803d?style=for-the-badge" alt="MongoDB" />
@@ -17,130 +17,144 @@
 </p>
 
 <p align="center">
-  <a href="#front-page-preview">Front Page</a> &bull;
+  <a href="#overview">Overview</a> &bull;
+  <a href="#front-page">Front Page</a> &bull;
   <a href="#core-capabilities">Capabilities</a> &bull;
-  <a href="#repository-milestones">Milestones (CE1 / CE2 / FE)</a> &bull;
-  <a href="#architecture--directory-layout">Architecture</a> &bull;
+  <a href="#repository-milestones">Milestones</a> &bull;
+  <a href="#architecture">Architecture</a> &bull;
+  <a href="#tech-stack">Tech Stack</a> &bull;
   <a href="#getting-started">Getting Started</a> &bull;
-  <a href="./docs/API_DOCUMENTATION.md">API Docs</a>
+  <a href="#documentation">Docs</a>
 </p>
 
 ---
 
-## Front Page Preview
+## Overview
+
+**RIDO** brings multi-stop route planning, EV-vs-diesel fleet comparison, itemized trip unit economics, and live dispatch tracking into a single responsive workspace. The repository preserves the platform's complete evolution across three progressive stages — **`CE1`**, **`CE2`**, and **`FE`** — unified under one shared domain model and visual identity.
+
+---
+
+## Front Page
 
 <p align="center">
-  <img src="./docs/rido-front-page.png" alt="RIDO Platform Front Page Preview" width="100%" />
+  <img src="docs/rido-front-page.png" alt="RIDO Platform Front Page" width="100%" />
 </p>
 
-> **Unified Experience:** Plan routes, compare EV and diesel fleet options, analyze transparent trip unit economics, and track active dispatches from one responsive workspace.
+<p align="center">
+  <em>RIDO Landing &amp; Product Overview — Navigation across Product Overview, Route Optimizer, Fleet Telemetry, and Operations HQ.</em>
+</p>
 
 ---
 
 ## Core Capabilities
 
-| Domain | Capabilities |
+| Domain | What It Does |
 | :--- | :--- |
-| **Multi-Stop Route Engine** | Highway corridor computation with OSRM road distances, interactive Leaflet maps, intermediate waypoints, and separate tracking of driving time vs. total trip duration. |
-| **Transparent Cost Modeling** | Itemized trip costing covering energy/fuel (`kWh/km` for EV or `km/L` for diesel), FASTag/tolls, driver allowance, maintenance, driver earnings, and operational overhead. |
-| **Fleet & Driver Matching** | Capacity utilization analysis, cargo-type compatibility, availability enforcement, driver rating/on-time scoring, and baseline cost savings comparisons. |
-| **Dispatch & Operations HQ** | Role-based workflows for companies, drivers, and admins, trip assignment lifecycle, telemetry status updates, and analytics dashboards. |
-| **API & Test Automation** | Modular REST endpoints, JWT authentication, file upload handling, Postman collections, and automated verification suites. |
+| **Multi-Stop Route Engine** | Computes highway corridors using OSRM road distances, interactive Leaflet maps, intermediate waypoints, and separate tracking of driving time vs. total trip duration. |
+| **Transparent Cost Modeling** | Breaks down trip costs into energy or fuel (`kWh/km` for EV, `km/L` for diesel), FASTag/tolls, driver allowance, maintenance, driver earnings, and operational overhead. |
+| **Fleet &amp; Driver Matching** | Evaluates payload utilization, cargo-type compatibility, unit/driver availability, driver rating and on-time score, and dynamic baseline cost-savings comparisons. |
+| **Dispatch &amp; Operations HQ** | Supports role-based portals for companies, drivers, and admins with atomic trip assignment, telemetry updates, and analytics dashboards. |
+| **API &amp; Test Automation** | Provides modular REST endpoints, JWT authentication, file upload support, Postman collections, and automated verification suites. |
 
 ---
 
 ## Repository Milestones
 
-The codebase is organized cleanly into three progressive project stages (`CE1`, `CE2`, `FE`) sharing a unified domain and interface:
-
-| Milestone | Scope | Architecture & Stack | Documentation |
+| Milestone | Scope | Stack | Docs |
 | :--- | :--- | :--- | :--- |
-| **[`CE1/`](./CE1)** | **Client-Side Web Foundation** | Static multi-page web app built with HTML5, CSS3, ES6+ JavaScript, modular DOM orchestration, interactive route maps, JSON fleet catalogs, and browser `localStorage` persistence. | [`CE1/README.md`](./CE1/README.md) |
-| **[`CE2/`](./CE2)** | **Backend Services & Full-Stack API** | Node.js & Express MVC backend, JWT + `bcryptjs` auth, MongoDB/Mongoose schemas & population, Multer uploads, Node stream utilities, Postman test suites, plus React (Vite) component scaffolding. | [`CE2/README.md`](./CE2/README.md) |
-| **[`FE/`](./FE)** | **Production React SPA & Optimization Engines** | Full React 19 SPA (React Router, Context API, Axios, Tailwind CSS) paired with Express APIs, 6 centralized deterministic calculation engines, hybrid MongoDB persistence, serverless entry (`api/index.js`), and integration tests. | [`FE/README.md`](./FE/README.md) |
-| **[`docs/`](./docs)** | **Specifications & Architecture Notes** | REST API contracts, system architecture specs, evaluation guides, and visual documentation assets. | [`FE Architecture`](./docs/FE_ARCHITECTURE_AND_AUDIT.md) |
+| **[`CE1/`](./CE1)** | **Client-side web foundation** | Static multi-page app: HTML5, CSS3, ES6+ JavaScript, modular DOM orchestration, Leaflet route maps, JSON fleet catalog, `localStorage` persistence | [`CE1/README.md`](./CE1/README.md) |
+| **[`CE2/`](./CE2)** | **Backend services &amp; full-stack API** | Node.js + Express (MVC), JWT + `bcryptjs` auth, MongoDB/Mongoose with population, Multer uploads, Node streams, Postman suites, React (Vite) scaffolding | [`CE2/README.md`](./CE2/README.md) |
+| **[`FE/`](./FE)** | **Production React SPA &amp; optimization engines** | React 19 (Router, Context API, Axios, Tailwind CSS) + Express APIs, six deterministic calculation engines, hybrid MongoDB persistence, serverless handler (`api/index.js`), integration tests | [`FE/README.md`](./FE/README.md) |
+| **[`docs/`](./docs)** | **Specs &amp; architecture notes** | REST API contracts, calculation engine specifications, evaluation guides, and visual assets | [`FE Architecture`](./docs/FE_ARCHITECTURE_AND_AUDIT.md) |
 
 ---
 
-## Architecture & Directory Layout
+## Architecture
 
 ```text
 RIDO/
-├── CE1/                         # Stage 1 — Pure HTML5 / CSS3 / ES6 JS client application
-│   ├── index.html               # Landing page, Route Optimizer & Live Tracking UI
-│   ├── admin-dashboard.html     # Fleet operations dashboard view
-│   ├── vehicles.json            # Fleet dataset
-│   └── js/                      # Modular UI, state, storage, fleet & map scripts
+├── CE1/                         # Stage 1 — HTML5 / CSS3 / ES6 client application
+│   ├── index.html               # Landing page, route optimizer, and live tracking UI
+│   ├── admin-dashboard.html     # Fleet operations dashboard
+│   ├── vehicles.json            # Static fleet dataset
+│   └── js/                      # UI, state, storage, fleet, and map modules
 │
-├── CE2/                         # Stage 2 — Node.js / Express REST API & React intro
-│   ├── backend/                 # Express MVC server, auth, models, routes, uploads
+├── CE2/                         # Stage 2 — Express REST API + React intro
+│   ├── backend/                 # MVC server, auth, models, routes, uploads
 │   ├── frontend/                # API-connected HTML/JS client
-│   ├── react-frontend/          # Initial React + Vite modular UI
-│   ├── postman/                 # Postman collections & environment files
-│   └── tests/                   # Endpoint test runner scripts
+│   ├── react-frontend/          # Initial React + Vite UI
+│   ├── postman/                 # Collections and environment files
+│   └── tests/                   # Endpoint test runners
 │
-├── FE/                          # Stage 3 — Production React 19 SPA + Calculation Engines
-│   ├── api/                     # Serverless deployment handler (Vercel bridge)
+├── FE/                          # Stage 3 — React 19 SPA + calculation engines
+│   ├── api/                     # Serverless handler (Vercel bridge)
 │   ├── backend/
-│   │   ├── config/              # Environment, database & logistics configuration
-│   │   ├── controllers/         # Auth, fleet, trip, analytics & upload controllers
-│   │   ├── models/              # Mongoose schemas (User, Vehicle, Trip)
-│   │   └── services/            # Route, Cost, Fleet, Driver, Savings & Validation engines
-│   ├── frontend/                # React 19 + Vite + Tailwind + Router + Context SPA
-│   ├── postman/                 # Full API collection & environment
-│   └── tests/                   # Engine unit tests & live API integration suites
+│   │   ├── config/              # Environment, database, logistics config
+│   │   ├── controllers/         # Auth, fleet, trip, analytics, upload
+│   │   ├── models/              # Mongoose schemas: User, Vehicle, Trip
+│   │   └── services/            # Route, Cost, Fleet, Driver, Savings, Validation engines
+│   ├── frontend/                # React 19 + Vite + Tailwind + Router + Context
+│   ├── postman/                 # Full API collection and environment
+│   └── tests/                   # Engine unit tests and live API integration suites
 │
-└── docs/                        # Project banner, front-page preview & technical guides
+└── docs/                        # Banner, front-page preview, and technical guides
 ```
 
 ---
 
 ## Tech Stack
 
-- **Frontend:** HTML5, CSS3, Modern JavaScript (ES6+), React 19, Vite, React Router, Context API, Axios, Tailwind CSS, Leaflet.js
-- **Backend:** Node.js, Express.js (MVC), JWT (`jsonwebtoken`), `bcryptjs`, `express-validator`, `express-rate-limit`, Multer
-- **Database:** MongoDB Atlas & Local MongoDB via Mongoose ODM
-- **Routing & Mapping:** OSRM Highway Routing Engine, OpenStreetMap / Leaflet Tiles
-- **Quality & Deployment:** Postman CLI / Collections, Node.js Assertion Suites, GitHub Actions, Render, Vercel
+| Layer | Technologies |
+| :--- | :--- |
+| **Frontend** | HTML5, CSS3, ES6+ JavaScript, React 19, Vite, React Router, Context API, Axios, Tailwind CSS, Leaflet.js |
+| **Backend** | Node.js, Express.js (MVC), `jsonwebtoken`, `bcryptjs`, `express-validator`, `express-rate-limit`, Multer |
+| **Database** | MongoDB Atlas or Local MongoDB via Mongoose ODM |
+| **Routing &amp; Maps** | OSRM highway routing, OpenStreetMap tiles via Leaflet |
+| **Quality &amp; Deployment** | Postman collections/CLI, Node.js assertion suites, GitHub Actions, Render, Vercel |
 
 ---
 
 ## Getting Started
 
-Choose any milestone directory (`CE1`, `CE2`, or `FE`) depending on which stage you want to run locally.
+Pick the milestone you want to run. Node.js and npm are required for `CE2` and `FE` (with MongoDB configured via `.env` from `.env.example`).
 
-### Option 1 — Run `CE1` (Static Client)
+### `CE1` — Static Client
 
 ```bash
 cd CE1
 npx serve .
-# Open http://localhost:3000 (or: python -m http.server 5500)
+# Open http://localhost:3000
+# Alternative: python -m http.server 5500
 ```
 
-### Option 2 — Run `CE2` (Express API + Client)
+### `CE2` — Express API + Client
 
 ```bash
-cd CE2/backend
+cd CE2
+cp .env.example .env             # Configure MongoDB URI & JWT secret
+cd backend
 npm install
-npm start
-# API runs on http://localhost:5000 (configure .env from .env.example as needed)
+npm start                        # API runs on http://localhost:5000
 ```
 
-### Option 3 — Run `FE` (Full React 19 SPA + Express Engines)
+### `FE` — React 19 SPA + Express Engines
 
 ```bash
-# Terminal 1 — Start Express Backend (http://localhost:5000)
-cd FE/backend
+# Terminal 1 — Backend (http://localhost:5000)
+cd FE
+cp .env.example .env             # Configure MongoDB URI & JWT secret
+cd backend
 npm install
 node server.js
 
-# Terminal 2 — Start React 19 Frontend (http://localhost:3000)
+# Terminal 2 — Frontend (http://localhost:3000)
 cd FE/frontend
 npm install
 npm run dev
 ```
 
-### Run Automated Verification Suites (`FE`)
+### Run Verification Suites (`FE`)
 
 ```bash
 cd FE/backend
@@ -150,8 +164,8 @@ node ../tests/test_api_endpoints.js
 
 ---
 
-## Documentation Links
+## Documentation
 
 - **[REST API Documentation](./docs/API_DOCUMENTATION.md)** — Authentication, fleet CRUD, route optimization, and trip dispatch endpoints.
-- **[Calculation Engines & Architecture](./docs/FE_ARCHITECTURE_AND_AUDIT.md)** — Deterministic formulas for route duration, EV/ICE costing, recommendation ranking, savings, and assignment checks.
-- **[Viva & Evaluation Reference](./docs/EVALUATION_2_VIVA_GUIDE.md)** — System walkthrough and backend design overview.
+- **[Calculation Engines &amp; Architecture](./docs/FE_ARCHITECTURE_AND_AUDIT.md)** — Deterministic formulas for route duration, EV/ICE costing, recommendation ranking, savings, and assignment validation.
+- **[Viva &amp; Evaluation Reference](./docs/EVALUATION_2_VIVA_GUIDE.md)** — System walkthrough and backend design overview.
